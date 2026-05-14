@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>😘 哄开心服务</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            font-family: 'Microsoft YaHei', sans-serif;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section h2 {
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .joke-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .joke-item {
+            background: linear-gradient(135deg, #81ecec 0%, #00cec9 100%);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .joke-item .question {
+            color: #2d3436;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .joke-item .answer {
+            color: #636e72;
+            font-size: 1rem;
+            padding-left: 15px;
+            border-left: 3px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .message-section {
+            text-align: center;
+        }
+        
+        .message-card {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .message-card p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+        
+        .message-card .heart {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            animation: heartbeat 1s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            margin-right: 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(232, 67, 147, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+        
+        .custom-message {
+            margin-top: 20px;
+        }
+        
+        .custom-message textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #ddd;
+            font-size: 1rem;
+            resize: none;
+            min-height: 100px;
+            margin-bottom: 15px;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        .custom-message textarea:focus {
+            outline: none;
+            border-color: #fd79a8;
+        }
+        
+        .back-btn {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 40px auto 0;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.3s ease;
+            max-width: 80%;
+        }
+        
+        .modal-content .success-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .modal-content h3 {
+            color: #00b894;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .modal-content p {
+            color: #636e72;
+            font-size: 1.1rem;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #fd79a8;
+            border-radius: 50%;
+            animation: confetti-fall linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>😘 哄开心服务</h1>
+            <p>让我来逗你开心~</p>
+        </div>
+        
+        <div class="section">
+            <h2>😂 开心一笑</h2>
+            <div class="joke-list">
+                {% for joke in jokes %}
+                <div class="joke-item">
+                    <div class="question">Q: {{ joke.question }}</div>
+                    <div class="answer">A: {{ joke.answer }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="section message-section">
+            <h2>💝 甜蜜消息</h2>
+            <div class="message-card" id="messageCard">
+                <div class="heart">💕</div>
+                <p id="sweetMessage">点击下方按钮获取甜蜜消息~</p>
+            </div>
+            <button class="btn btn-primary" onclick="getRandomMessage()">🎲 随机甜蜜消息</button>
+            <button class="btn btn-secondary" onclick="toggleCustomMessage()">✍️ 发送自定义消息</button>
+            
+            <div class="custom-message" id="customMessageSection" style="display: none;">
+                <textarea id="customMessage" placeholder="输入你想发送的甜蜜消息..."></textarea>
+                <button class="btn btn-primary" onclick="sendCustomMessage()">发送消息</button>
+            </div>
+        </div>
+        
+        <a href="/" class="back-btn">← 返回首页</a>
+    </div>
+    
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">💖</div>
+            <h3>消息已发送！</h3>
+            <p id="messageResult"></p>
+        </div>
+    </div>
+    
+    <script>
+        const sweetMessages = JSON.parse('{{ sweet_messages | tojson | safe }}');
+        
+        function getRandomMessage() {
+            const randomIndex = Math.floor(Math.random() * sweetMessages.length);
+            document.getElementById('sweetMessage').textContent = sweetMessages[randomIndex];
+            createConfetti();
+        }
+        
+        function toggleCustomMessage() {
+            const section = document.getElementById('customMessageSection');
+            section.style.display = section.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        async function sendCustomMessage() {
+            const message = document.getElementById('customMessage').value.trim();
+            if (!message) {
+                alert('请输入消息内容~');
+                return;
+            }
+            
+            const response = await fetch('/send-message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ message: message })
+            });
+            
+            const data = await response.json();
+            if (data.success) {
+                document.getElementById('messageResult').textContent = data.message;
+                showModal();
+                document.getElementById('customMessage').value = '';
+                document.getElementById('customMessageSection').style.display = 'none';
+                createConfetti();
+            }
+        }
+        
+        function showModal() {
+            const modal = document.getElementById('successModal');
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 3000);
+        }
+        
+        function createConfetti() {
+            const colors = ['#fd79a8', '#a29bfe', '#00cec9', '#ffeaa7'];
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (3 + Math.random() * 2) + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 我们的专属小窝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+            font-family: 'Microsoft YaHei', sans-serif;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+        
+        .header h1 {
+            color: #2d3436;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        
+        .header p {
+            color: #636e72;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .nav-btn-home {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .nav-btn-logout {
+            background: linear-gradient(135deg, #e63946 0%, #ff6b6b 100%);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section h2 {
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .create-user-form {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            align-items: end;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            color: #2d3436;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        table th, table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table th {
+            background: #f8f9fa;
+            color: #2d3436;
+            font-weight: bold;
+        }
+        
+        table td {
+            color: #636e72;
+        }
+        
+        table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .admin-badge {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .user-badge {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .interaction-type {
+            font-weight: bold;
+            color: #2d3436;
+        }
+        
+        .interaction-nickname {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .interaction-time {
+            color: #636e72;
+            font-size: 0.9rem;
+        }
+        
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background: linear-gradient(135deg, #fdcb6e 0%, #f39c12 100%);
+            color: white;
+        }
+        
+        .status-processing {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+        }
+        
+        .status-completed {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+        }
+        
+        .status-select {
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: white;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        .status-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👑 管理后台</h1>
+            <p>管理用户和查看所有互动记录</p>
+            <div class="nav-buttons">
+                <a href="/" class="nav-btn nav-btn-home">返回首页</a>
+                <a href="/logout" class="nav-btn nav-btn-logout">退出登录</a>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>👥 用户管理</h2>
+            
+            <form method="POST" action="/admin/create-user" class="create-user-form">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" name="username" required placeholder="用户名">
+                </div>
+                <div class="form-group">
+                    <label>昵称</label>
+                    <input type="text" name="nickname" required placeholder="昵称">
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" name="password" required placeholder="密码">
+                </div>
+                <div class="form-group">
+                    <label>管理员</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" name="is_admin">
+                        <span>设为管理员</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">创建用户</button>
+            </form>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>用户名</th>
+                        <th>昵称</th>
+                        <th>角色</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.nickname }}</td>
+                        <td>
+                            {% if user.is_admin %}
+                            <span class="admin-badge">管理员</span>
+                            {% else %}
+                            <span class="user-badge">用户</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>📝 所有互动记录</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>操作类型</th>
+                        <th>用户</th>
+                        <th>时间</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for interaction in interactions %}
+                    <tr>
+                        <td>{{ interaction.id }}</td>
+                        <td class="interaction-type">{{ interaction.type }}</td>
+                        <td class="interaction-nickname">{{ interaction.nickname or '未知' }}</td>
+                        <td class="interaction-time">{{ interaction.timestamp }}</td>
+                        <td>
+<!--                            <select class="status-select" onchange="updateStatus('{{ interaction.id }}', this.value)">-->
+
+<!--                                <option value="pending" {% if interaction.status == 'pending' %}selected{% endif %}>⏳ 待处理</option>-->
+<!--                                <option value="processing" {% if interaction.status == 'processing' %}selected{% endif %}>🔄 进行中</option>-->
+<!--                                <option value="completed" {% if interaction.status == 'completed' %}selected{% endif %}>✅ 已完成</option>-->
+<!--                            </select>-->
+                            <select class="status-select" id="status_{{ interaction.id }}">
+                                <option value="pending">⏳ 待处理</option>
+                                <option value="processing">🔄 进行中</option>
+                                <option value="completed">✅ 已完成</option>
+                            </select>
+
+                            <script>
+                                // 自动选中当前状态
+                                document.getElementById('status_{{ interaction.id }}').value = "{{ interaction.status }}";
+                                // 绑定切换事件
+                                document.getElementById('status_{{ interaction.id }}').onchange = function() {
+                                    updateStatus('{{ interaction.id }}', this.value);
+                                };
+                            </script>
+                        </td>
+                        <td>
+                            <span class="status-badge status-{{ interaction.status }}">
+                                {% if interaction.status == 'pending' %}⏳ 待处理{% elif interaction.status == 'processing' %}🔄 进行中{% else %}✅ 已完成{% endif %}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        function updateStatus(interactionId, newStatus) {
+            fetch(`/update-status/${interactionId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: newStatus })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('状态更新成功！');
+                } else {
+                    alert('状态更新失败：' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('更新失败，请重试');
+            });
+        }
+    </script>
+</body>
+</html>
